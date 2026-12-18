@@ -1,20 +1,7 @@
+
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-
-async function getFeaturedProducts() {
-  const response = await fetch(
-    "https://fakestoreapi.com/products?limit=4",
-    {
-      cache: "no-store",
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch products");
-  }
-
-  return response.json();
-}
+import { getFeaturedProducts } from "@/lib/products";
 
 export default async function Home() {
   const products = await getFeaturedProducts();

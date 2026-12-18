@@ -1,19 +1,6 @@
+
 import ProductCard from "@/components/ProductCard";
-
-async function getProducts() {
-  const response = await fetch(
-    "https://fakestoreapi.com/products",
-    {
-      cache: "no-store",
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch products");
-  }
-
-  return response.json();
-}
+import { getProducts } from "@/lib/products";
 
 export default async function ProductsPage() {
   const products = await getProducts();

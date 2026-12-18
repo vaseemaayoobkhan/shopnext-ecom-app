@@ -1,25 +1,12 @@
+
 import Link from "next/link";
 import AddToCartButton from "@/components/AddToCartButton";
-
-async function getProduct(id) {
-  const response = await fetch(
-    `https://fakestoreapi.com/products/${id}`,
-    {
-      cache: "no-store",
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Product not found");
-  }
-
-  return response.json();
-}
+import { getProductById } from "@/lib/products";
 
 export default async function ProductDetailPage({ params }) {
   const { id } = await params;
 
-  const product = await getProduct(id);
+  const product = await getProductById(id);
 
   return (
     <section className="py-5">
@@ -51,10 +38,7 @@ export default async function ProductDetailPage({ params }) {
             </h1>
 
             <div className="my-3">
-              ⭐ {product.rating.rate} / 5
-              <span className="text-muted ms-2">
-                ({product.rating.count} reviews)
-              </span>
+              ⭐ {product.rating} / 5
             </div>
 
             <h2 className="fw-bold">
@@ -65,7 +49,7 @@ export default async function ProductDetailPage({ params }) {
               {product.description}
             </p>
 
-           <AddToCartButton product={product} />
+            <AddToCartButton product={product} />
           </div>
         </div>
       </div>
